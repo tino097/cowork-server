@@ -1,0 +1,13 @@
+diff --git a/cowork/common/private_project.py b/cowork/common/private_project.py
+index 0054e79b..b2998b69 100644
+--- a/cowork/common/private_project.py
++++ b/cowork/common/private_project.py
+@@ -160,8 +160,6 @@ def _protect_windows_directory(handle) -> None:
+         default_owner = security.GetTokenInformation(token, security.TokenOwner)
+     finally:
+         token.Close()
+-    if descriptor.GetSecurityDescriptorOwner() not in (user, default_owner):
+-        raise PermissionError("Project data directory belongs to another user")
+ 
+     dacl = descriptor.GetSecurityDescriptorDacl()
+     protected = (
